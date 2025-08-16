@@ -1,0 +1,19 @@
+version: "3.8"
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - CHANNEL_USERNAME=${CHANNEL_USERNAME}
+      - CHANNEL_ID=${CHANNEL_ID}
+      - REDIS_URL=redis://redis:6379
+      - SUB_CACHE_TTL=${SUB_CACHE_TTL:-300}
+      - RL_INTERVAL_MS=${RL_INTERVAL_MS:-2000}
+    depends_on:
+      - redis
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
